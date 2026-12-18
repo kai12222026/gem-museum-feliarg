@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ | GEM MUSEUM</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f0e8;
+  color: #352c24;
+  font-family: "Yu Mincho", "Noto Serif JP", serif;
+  line-height: 2;
+}
+
+header {
+  background: #29231d;
+  color: #e8dfca;
+  text-align: center;
+  padding: 20px;
+  letter-spacing: 3px;
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 55px 22px 85px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 45px;
+  border-bottom: 1px solid #b9a77e;
+  padding-bottom: 25px;
+}
+
+.page-title small {
+  color: #947b4d;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: 4px;
+}
+
+.description {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 45px;
+}
+
+.form-area {
+  background: #fffdf8;
+  border: 1px solid #ded5c2;
+  padding: 30px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #c9bea9;
+  background: #fffefa;
+  font-family: inherit;
+  font-size: 14px;
+  color: #352c24;
+  margin-bottom: 25px;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+button {
+  display: block;
+  margin: 10px auto 0;
+  padding: 12px 45px;
+  background: #594936;
+  color: #fffdf8;
+  border: none;
+  font-family: inherit;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #806b4c;
+}
+
+.result {
+  display: none;
+  margin-top: 35px;
+  padding: 30px;
+  background: #e9e3d6;
+  text-align: center;
+}
+
+.result a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #725b35;
+}
+
+footer {
+  background: #29231d;
+  color: #d7cbb0;
+  text-align: center;
+  padding: 30px;
+  font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">GEM MUSEUM</a>
+</header>
+
+<main>
+
+<div class="page-title">
+  <small>CONTACT</small>
+  <h1>お問い合わせ</h1>
+</div>
+
+<div class="description">
+  当館へのご質問・お問い合わせは、<br>
+  以下のフォームよりお願いいたします。
+</div>
+
+
+<form id="contactForm">
+
+  <label for="category">お問い合わせジャンル</label>
+  <select id="category" required>
+    <option value="">選択してください</option>
+    <option value="利用申請">各種利用申請</option>
+    <option value="宝石寄贈">宝石の寄贈について</option>
+    <option value="展示イベント">展示・イベントについて</option>
+    <option value="盗難事件">盗難事件の捜査協力について</option>
+    <option value="その他">その他</option>
+  </select>
+
+  <div id="questionArea" style="display:none;">
+    <label for="message">お問い合わせ内容</label>
+    <p id="questionText"></p>
+  </div>
+
+  <div id="normalArea">
+    <label for="message">お問い合わせ内容</label>
+  </div>
+
+  <textarea
+    id="message"
+    placeholder="お問い合わせ内容をご入力ください"
+    required
+  ></textarea>
+
+  <button type="submit">送信する</button>
+
+</form>
+
+</>
+
+<div class="result" id="result">
+  <p>お問い合わせありがとうございます。</p>
+
+  <p>
+    本件に関する情報は、現在、警察の捜査協力窓口にて取り扱っております。
+  </p>
+
+  <p>担当：犬飼 務</p>
+
+  <a href="https://lin.ee/qTNrpjS" id="lineLink">
+    警察捜査協力窓口はこちら →
+  </a>
+</div>
+
+</main>
+
+<footer>
+  GEM MUSEUM<br>
+  ※当サイトはフィクションです。
+</footer>
+
+<script>
+  
+const category = document.getElementById("category");
+const questionArea = document.getElementById("questionArea");
+const normalArea = document.getElementById("normalArea");
+const questionText = document.getElementById("questionText");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+
+// ジャンル選択時の処理
+category.addEventListener("change", function() {
+
+  if (category.value === "盗難事件") {
+    questionArea.style.display = "block";
+    normalArea.style.display = "none";
+
+    questionText.textContent =
+      "怪盗はどのような人間であると名乗っている？";
+
+    message.placeholder = "回答を入力してください";
+
+  } else {
+    questionArea.style.display = "none";
+    normalArea.style.display = "block";
+
+    message.placeholder = "お問い合わせ内容をご入力ください";
+  }
+});
+
+// 送信時の処理
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const answer = message.value.trim();
+
+  if (category.value === "盗難事件") {
+
+    if (answer === "透明人間") {
+      result.style.display = "block";
+      result.scrollIntoView({
+        behavior: "smooth"
+      });
+    } else {
+      alert("もう一度予告状をお確かめください。");
+    }
+
+  } else {
+    alert("お問い合わせを受け付けました。");
+  }
+
+});
+
+</script>
+
+  
+</body>
+</html>
